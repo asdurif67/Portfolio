@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expanded Drops 2027 — Maison Francis Kurkdjian</title>
+    <meta name="description" content="Expanded Drops 2027 — Une journée immersive et sensorielle au cœur de la Maison Francis Kurkdjian.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Tenor+Sans&display=swap" rel="stylesheet">
+    <style>
+        .poster-section {
+    padding: 60px 0;
+    background: var(--blanc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.poster-container {
+    max-width: 600px; 
+    width: 90%;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1); 
+    border: 1px solid var(--or-pale);
+}
+.poster-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .poster-section { padding: 40px 24px; }
+    .poster-container { max-width: 100%; }
+}
+        :root {
+            --or: #b8965a; --or-pale: #e2ccaa; --noir: #0e0d0c;
+            --creme: #f7f3ed; --gris: #7a7570; --blanc: #fdfbf8;
+            --t: 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Tenor Sans', sans-serif; background: var(--blanc); color: var(--noir); overflow-x: hidden; }
+
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 24px 60px; z-index: 200;
+            transition: background var(--t), padding var(--t), box-shadow var(--t);
+        }
+        nav.scrolled { background: rgba(253,251,248,0.97); padding: 16px 60px; box-shadow: 0 1px 0 var(--or-pale); backdrop-filter: blur(10px); }
+        .nav-logo { font-family:'Cormorant Garamond',serif; font-size:0.95rem; font-weight:300; letter-spacing:0.2em; text-transform:uppercase; color:#fff; text-decoration:none; transition:color var(--t); }
+        nav.scrolled .nav-logo { color:var(--noir); }
+        .nav-center { display:flex; gap:36px; list-style:none; }
+        .nav-center a { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; text-decoration:none; color:rgba(255,255,255,0.75); position:relative; padding-bottom:4px; transition:color var(--t); }
+        nav.scrolled .nav-center a { color:var(--gris); }
+        .nav-center a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:1px; background:var(--or); transition:width var(--t); }
+        .nav-center a:hover::after, .nav-center a.active::after { width:100%; }
+        nav.scrolled .nav-center a:hover, nav.scrolled .nav-center a.active { color:var(--or); }
+        .nav-right { display:flex; gap:4px; }
+        .lang-btn { background:none; border:none; cursor:pointer; font-family:'Tenor Sans',sans-serif; font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; padding:5px 9px; color:rgba(255,255,255,0.5); border-bottom:1px solid transparent; transition:color var(--t),border-color var(--t); }
+        .lang-btn.active { color:var(--or-pale); border-bottom-color:var(--or-pale); }
+        nav.scrolled .lang-btn { color:var(--gris); }
+        nav.scrolled .lang-btn.active { color:var(--or); border-bottom-color:var(--or); }
+
+        .hero { height:100vh; position:relative; display:flex; align-items:flex-end; overflow:hidden; }
+        .hero-img { position:absolute; inset:0; background:url('images/IMG_1709.jpg') center/cover no-repeat; transform:scale(1.08); transition:transform 14s ease-out; }
+        .hero-img.loaded { transform:scale(1); }
+        .hero-overlay { position:absolute; inset:0; background:linear-gradient(160deg,rgba(14,13,12,.15) 0%,rgba(14,13,12,.08) 40%,rgba(14,13,12,.75) 100%); }
+        .hero-content { position:relative; z-index:2; padding:0 60px 90px; max-width:900px; }
+        .hero-tag { display:inline-block; font-size:0.62rem; letter-spacing:0.4em; text-transform:uppercase; color:var(--or-pale); margin-bottom:22px; opacity:0; transform:translateY(16px); animation:up .9s .4s forwards; }
+        .hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(4rem,9vw,8rem); font-weight:300; line-height:.92; color:#fff; margin-bottom:28px; opacity:0; transform:translateY(24px); animation:up 1.1s .6s forwards; }
+        .hero-title em { font-style:italic; color:var(--or-pale); }
+        .hero-sub { font-size:0.8rem; letter-spacing:0.1em; color:rgba(255,255,255,.65); line-height:1.8; max-width:480px; opacity:0; transform:translateY(16px); animation:up .9s 1s forwards; }
+        .hero-cta { display:inline-block; margin-top:40px; font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--blanc); text-decoration:none; border-bottom:1px solid var(--or); padding-bottom:6px; opacity:0; animation:up .9s 1.2s forwards; transition:color var(--t); }
+        .hero-cta:hover { color:var(--or-pale); }
+        .hero-year { position:absolute; right:60px; bottom:70px; z-index:2; font-family:'Cormorant Garamond',serif; font-size:9rem; font-weight:300; color:rgba(255,255,255,.07); pointer-events:none; opacity:0; animation:up 1s 1.4s forwards; }
+
+        .concept { display:grid; grid-template-columns:1fr 1fr; min-height:80vh; }
+        .concept-img { position:relative; overflow:hidden; }
+        .concept-img img { width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.05); transition:transform 1.2s ease; }
+        .concept-img:hover img { transform:scale(1); }
+        .concept-text { background:var(--noir); padding:100px 80px; display:flex; flex-direction:column; justify-content:center; }
+        .section-label { font-size:0.6rem; letter-spacing:0.4em; text-transform:uppercase; color:var(--or); margin-bottom:32px; display:flex; align-items:center; gap:16px; }
+        .section-label::before { content:''; display:inline-block; width:30px; height:1px; background:var(--or); }
+        .concept-text h2 { font-family:'Cormorant Garamond',serif; font-size:3.2rem; font-weight:300; line-height:1.15; color:var(--blanc); margin-bottom:30px; }
+        .concept-text h2 em { font-style:italic; color:var(--or-pale); }
+        .concept-text p { font-size:0.9rem; line-height:1.9; color:rgba(255,255,255,.55); margin-bottom:18px; }
+        .concept-text p strong { color:rgba(255,255,255,.85); font-weight:400; }
+
+        .programme { padding:120px 60px; background:var(--creme); }
+        .programme-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:70px; max-width:1200px; margin-left:auto; margin-right:auto; padding-bottom:40px; border-bottom:1px solid var(--or-pale); }
+        .programme-header h2 { font-family:'Cormorant Garamond',serif; font-size:3.5rem; font-weight:300; line-height:1.1; color:var(--noir); }
+        .programme-header h2 em { font-style:italic; color:var(--or); }
+        .prog-date { font-size:0.7rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--or); text-align:right; }
+        .timeline { max-width:1200px; margin:0 auto; }
+        .timeline-item { display:grid; grid-template-columns:120px 1fr; gap:40px; padding:40px 0; border-bottom:1px solid rgba(184,150,90,.2); opacity:0; transform:translateY(20px); transition:opacity .8s ease,transform .8s ease; }
+        .timeline-item.visible { opacity:1; transform:translateY(0); }
+        .tl-time { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; color:var(--or); padding-top:4px; }
+        .tl-body h3 { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:300; color:var(--noir); margin-bottom:10px; }
+        .tl-body p { font-size:0.85rem; line-height:1.8; color:var(--gris); }
+        .tl-tag { display:inline-block; margin-top:12px; font-size:0.58rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--or); border:1px solid var(--or-pale); padding:4px 12px; }
+
+        .atelier { display:grid; grid-template-columns:1.2fr 1fr; min-height:70vh; }
+        .atelier-text { background:var(--or); padding:100px 80px; display:flex; flex-direction:column; justify-content:center; }
+        .atelier-text .section-label { color:var(--noir); }
+        .atelier-text .section-label::before { background:var(--noir); }
+        .atelier-text h2 { font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300; line-height:1.2; color:var(--noir); margin-bottom:30px; }
+        .atelier-text p { font-size:0.9rem; line-height:1.9; color:rgba(14,13,12,.7); margin-bottom:16px; }
+        .atelier-img { overflow:hidden; }
+        .atelier-img img { width:100%; height:100%; object-fit:cover; display:block; }
+
+        .infos { padding:120px 60px; max-width:1200px; margin:0 auto; }
+        .infos h2 { font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300; margin-bottom:60px; color:var(--noir); }
+        .infos-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+        .info-card { background:var(--creme); padding:40px 32px; border-top:2px solid transparent; transition:border-color var(--t),background var(--t); }
+        .info-card:hover { border-top-color:var(--or); background:var(--blanc); }
+        .ic-label { font-size:0.58rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--or); margin-bottom:16px; }
+        .ic-value { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:300; color:var(--noir); line-height:1.3; margin-bottom:8px; }
+        .ic-sub { font-size:0.78rem; color:var(--gris); line-height:1.6; }
+        .ic-badge { display:inline-block; margin-top:12px; background:var(--or); color:var(--blanc); font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; padding:6px 14px; }
+
+        .legal-strip { background:var(--noir); padding:28px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+        .legal-strip p { font-size:0.62rem; letter-spacing:0.08em; color:rgba(255,255,255,.3); }
+        .legal-strip a { color:rgba(255,255,255,.4); text-decoration:none; transition:color var(--t); }
+        .legal-strip a:hover { color:var(--or-pale); }
+
+        footer { background:var(--noir); padding:80px 60px 40px; border-top:1px solid rgba(255,255,255,.07); }
+        .footer-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:60px; margin-bottom:60px; }
+        .footer-brand { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:300; letter-spacing:.1em; color:var(--blanc); margin-bottom:16px; }
+        .footer-sub { font-size:0.78rem; color:rgba(255,255,255,.35); line-height:1.7; }
+        .footer-col h4 { font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--or); margin-bottom:20px; }
+        .footer-col ul { list-style:none; }
+        .footer-col li { margin-bottom:10px; }
+        .footer-col a { font-size:0.78rem; color:rgba(255,255,255,.4); text-decoration:none; transition:color var(--t); }
+        .footer-col a:hover { color:var(--or-pale); }
+        .footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding-top:30px; display:flex; justify-content:space-between; font-size:0.6rem; letter-spacing:.1em; color:rgba(255,255,255,.2); }
+
+        @keyframes up { to { opacity:1; transform:translateY(0); } }
+
+        @media (max-width:900px) {
+            nav { padding:18px 24px; }
+            nav.scrolled { padding:14px 24px; }
+            .nav-center { display:none; }
+            .hero-content { padding:0 24px 60px; }
+            .hero-year { display:none; }
+            .concept { grid-template-columns:1fr; }
+            .concept-img { height:60vw; }
+            .concept-text { padding:60px 32px; }
+            .programme { padding:80px 24px; }
+            .atelier { grid-template-columns:1fr; }
+            .atelier-img { height:50vw; order:-1; }
+            .atelier-text { padding:60px 32px; }
+            .infos { padding:80px 24px; }
+            .infos-grid { grid-template-columns:1fr 1fr; gap:2px; }
+            .footer-inner { grid-template-columns:1fr; gap:40px; }
+            .timeline-item { grid-template-columns:80px 1fr; gap:20px; }
+            .legal-strip { padding:20px 24px; }
+            footer { padding:60px 24px 30px; }
+        }
+    </style>
+</head>
+<body>
+<nav id="nav">
+    <a href="index.html" class="nav-logo">MFK</a>
+    <ul class="nav-center">
+        <li><a href="index.html" class="active" data-i18n="nav_home">Accueil</a></li>
+        <li><a href="exposition2026.html" data-i18n="nav_expo">Exposition 2026</a></li>
+        <li><a href="equipe.html" data-i18n="nav_team">Notre Équipe</a></li>
+    </ul>
+    <div class="nav-right">
+        <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('es')">ES</button>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-img" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <span class="hero-tag" data-i18n="hero_tag">Maison Francis Kurkdjian · Paris · 2027</span>
+        <h1 class="hero-title"><em>Expanded</em><br>Drops</h1>
+        <p class="hero-sub" data-i18n="hero_sub">Une journée immersive et sensorielle au cœur de l'univers de la haute parfumerie. Quand la chimie devient art.</p>
+        <a href="#programme" class="hero-cta" data-i18n="hero_cta">Découvrir le programme →</a>
+    </div>
+    <div class="hero-year">2027</div>
+</section>
+
+<section class="concept">
+    <div class="concept-img">
+        <img src="images/IMG_1701.jpg" alt="Œuvre Expanded Drops — papier argentique">
+    </div>
+    <div class="concept-text">
+        <p class="section-label" data-i18n="concept_label">L'édition 2027</p>
+        <h2 data-i18n="concept_h2">Les <em>Métamorphoses</em><br>Sensorielles</h2>
+        <p data-i18n="concept_p1">Pour cette nouvelle édition d'<strong>Expanded Drops</strong>, la Maison Francis Kurkdjian franchit une nouvelle étape : transformer la visite en expérience participative totale.</p>
+        <p data-i18n="concept_p2">Les visiteurs ne sont plus spectateurs. Ils deviennent créateurs, déposant leurs propres gouttes de parfum sur du papier argentique pour observer, en direct, la naissance d'une œuvre unique.</p>
+        <p data-i18n="concept_p3">En résonance avec le travail de <strong>Christelle Boulé</strong>, l'édition 2027 mêle ateliers pratiques, rencontres d'artisans et diffusions de fragrances inédites créées pour l'occasion.</p>
+    </div>
+</section>
+<section class="poster-section">
+    <div class="poster-container">
+        <img src="images/sandro.png" alt="Affiche Expanded Drops 2027 - Les Métamorphoses Sensorielles" class="poster-img">
+    </div>
+</section>
+
+<section class="programme" id="programme">
+    <div class="programme-header">
+        <h2 data-i18n="prog_h2">Programme<br>de la <em>journée</em></h2>
+        <div class="prog-date">
+            <div data-i18n="prog_date_l">Date</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--noir)">2027</div>
+            <div style="margin-top:6px;font-size:0.62rem;color:var(--gris)" data-i18n="prog_date_sub">Paris, 1<sup>er</sup> arrondissement</div>
+        </div>
+    </div>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="tl-time">10h00</div>
+            <div class="tl-body">
+                <h3 data-i18n="t1_h">Accueil olfactif</h3>
+                <p data-i18n="t1_p">Les premiers visiteurs sont accueillis autour d'un petit-déjeuner olfactif, une invitation à s'imprégner de l'atmosphère singulière de la Maison avant d'entrer dans la galerie.</p>
+                <span class="tl-tag" data-i18n="t1_tag">Ouverture au public</span>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="tl-time">10h30</div>
+            <div class="tl-body">
+                <h3 data-i18n="t2_h">Visite guidée exclusive</h3>
+                <p data-i18n="t2_p">Parcours guidé de la nouvelle galerie photographique. Les œuvres de Christelle Boulé sont mises en résonance avec des diffusions de fragrances inédites, créées spécialement pour l'exposition.</p>
+                <span class="tl-tag" data-i18n="t2_tag">Galerie photographique</span>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="tl-time">14h00</div>
+            <div class="tl-body">
+                <h3 data-i18n="t3_h">Atelier — Les Métamorphoses Sensorielles</h3>
+                <p data-i18n="t3_p">Atelier pratique interactif : chaque participant dépose quelques gouttes de parfum sur du papier argentique et observe en direct les réactions chimiques. Chacun repart avec sa propre œuvre abstraite unique.</p>
+                <span class="tl-tag" data-i18n="t3_tag">Atelier participatif · 2h</span>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="tl-time">16h30</div>
+            <div class="tl-body">
+                <h3 data-i18n="t4_h">Table ronde — Art & Parfumerie</h3>
+                <p data-i18n="t4_p">Rencontre entre artisans parfumeurs et artistes visuels autour de la frontière entre art contemporain et haute parfumerie. Questions du public bienvenues.</p>
+                <span class="tl-tag" data-i18n="t4_tag">Conférence ouverte</span>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="tl-time">18h00</div>
+            <div class="tl-body">
+                <h3 data-i18n="t5_h">Cocktail de clôture</h3>
+                <p data-i18n="t5_p">La journée se clôture autour d'un cocktail dans le cadre prestigieux de la Maison, dernière occasion d'échanger avec les artistes et parfumeurs présents.</p>
+                <span class="tl-tag" data-i18n="t5_tag">Sur invitation</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="atelier">
+    <div class="atelier-text">
+        <p class="section-label" data-i18n="atelier_label">L'expérience phare</p>
+        <h2 data-i18n="atelier_h2">Créez votre propre œuvre abstraite</h2>
+        <p data-i18n="atelier_p1">Lors de l'atelier <em>Les Métamorphoses Sensorielles</em>, vous serez guidé par les équipes de Christelle Boulé pour reproduire le geste photographique à la source des œuvres exposées.</p>
+        <p data-i18n="atelier_p2">Quelques gouttes. Du papier. De la chimie. Une création qui n'appartiendra qu'à vous.</p>
+    </div>
+    <div class="atelier-img">
+        <img src="images/IMG_1696.jpg" alt="Atelier Métamorphoses Sensorielles">
+    </div>
+</section>
+
+<section class="infos">
+    <h2 data-i18n="infos_h2">Informations pratiques</h2>
+    <div class="infos-grid">
+        <div class="info-card">
+            <p class="ic-label" data-i18n="ic1_l">Lieu</p>
+            <p class="ic-value">Maison Francis Kurkdjian</p>
+            <p class="ic-sub">5 rue d'Alger<br>75001 Paris, France</p>
+        </div>
+        <div class="info-card">
+            <p class="ic-label" data-i18n="ic2_l">Date</p>
+            <p class="ic-value" data-i18n="ic2_v">Printemps 2027</p>
+            <p class="ic-sub" data-i18n="ic2_s">Journée unique — de 10h00 à 18h00</p>
+        </div>
+        <div class="info-card">
+            <p class="ic-label" data-i18n="ic3_l">Accès</p>
+            <p class="ic-value">Métro Tuileries</p>
+            <p class="ic-sub" data-i18n="ic3_s">Ligne 1 · Accessible PMR<br>Accueil multilingue</p>
+        </div>
+        <div class="info-card">
+            <p class="ic-label" data-i18n="ic4_l">Admission</p>
+            <p class="ic-value" data-i18n="ic4_v">Entrée libre</p>
+            <p class="ic-sub" data-i18n="ic4_s">Atelier sur inscription<br>Places limitées</p>
+            <span class="ic-badge" data-i18n="ic4_b">Gratuit</span>
+        </div>
+    </div>
+</section>
+
+<div class="legal-strip">
+    <p data-i18n="legal_c">© 2027 Maison Francis Kurkdjian — Photographies : Christelle Boulé — Tous droits réservés. Images reproduites dans un cadre académique non commercial.</p>
+    <p><a href="#" data-i18n="l_ml">Mentions légales</a> · <a href="#" data-i18n="l_pp">Confidentialité</a> · <a href="#" data-i18n="l_ck">Cookies</a> · <a href="#" data-i18n="l_ac">Accessibilité RGAA</a></p>
+</div>
+
+<footer>
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">Maison Francis Kurkdjian</div>
+            <p class="footer-sub" data-i18n="f_sub">Projet documentaire étudiant — SAE Institut Paris. Contenu non commercial, à usage pédagogique uniquement. Les visuels appartiennent à leurs auteurs respectifs.</p>
+        </div>
+        <div class="footer-col">
+            <h4 data-i18n="f_nav">Navigation</h4>
+            <ul>
+                <li><a href="index.html" data-i18n="nav_home">Accueil 2027</a></li>
+                <li><a href="exposition2026.html" data-i18n="nav_expo">Exposition 2026</a></li>
+                <li><a href="equipe.html" data-i18n="nav_team">Notre Équipe</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4 data-i18n="f_leg">Juridique</h4>
+            <ul>
+                <li><a href="#" data-i18n="l_ml">Mentions légales</a></li>
+                <li><a href="#" data-i18n="l_pp">Confidentialité</a></li>
+                <li><a href="#" data-i18n="l_ck">Cookies</a></li>
+                <li><a href="#" data-i18n="l_ac">Accessibilité RGAA</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span data-i18n="f_copy">© 2026 — Projet académique SAE · Usage éducatif uniquement</span>
+        <span data-i18n="f_rights">Images utilisées avec droits documentaires</span>
+    </div>
+</footer>
+
+<script>
+const T = {
+fr:{ nav_home:"Accueil", nav_expo:"Exposition 2026", nav_team:"Notre Équipe", hero_tag:"Maison Francis Kurkdjian · Paris · 2027", hero_sub:"Une journée immersive et sensorielle au cœur de l'univers de la haute parfumerie. Quand la chimie devient art.", hero_cta:"Découvrir le programme →", concept_label:"L'édition 2027", concept_h2:"Les <em>Métamorphoses</em><br>Sensorielles", concept_p1:"Pour cette nouvelle édition d'<strong>Expanded Drops</strong>, la Maison Francis Kurkdjian franchit une nouvelle étape : transformer la visite en expérience participative totale.", concept_p2:"Les visiteurs ne sont plus spectateurs. Ils deviennent créateurs, déposant leurs propres gouttes de parfum sur du papier argentique pour observer, en direct, la naissance d'une œuvre unique.", concept_p3:"En résonance avec le travail de <strong>Christelle Boulé</strong>, l'édition 2027 mêle ateliers pratiques, rencontres d'artisans et diffusions de fragrances inédites créées pour l'occasion.", prog_h2:"Programme<br>de la <em>journée</em>", prog_date_l:"Date", prog_date_sub:"Paris, 1<sup>er</sup> arrondissement", t1_h:"Accueil olfactif", t1_p:"Les premiers visiteurs sont accueillis autour d'un petit-déjeuner olfactif, une invitation à s'imprégner de l'atmosphère singulière de la Maison avant d'entrer dans la galerie.", t1_tag:"Ouverture au public", t2_h:"Visite guidée exclusive", t2_p:"Parcours guidé de la nouvelle galerie photographique. Les œuvres de Christelle Boulé sont mises en résonance avec des diffusions de fragrances inédites, créées spécialement pour l'exposition.", t2_tag:"Galerie photographique", t3_h:"Atelier — Les Métamorphoses Sensorielles", t3_p:"Atelier pratique interactif : chaque participant dépose quelques gouttes de parfum sur du papier argentique et observe en direct les réactions chimiques. Chacun repart avec sa propre œuvre abstraite unique.", t3_tag:"Atelier participatif · 2h", t4_h:"Table ronde — Art & Parfumerie", t4_p:"Rencontre entre artisans parfumeurs et artistes visuels autour de la frontière entre art contemporain et haute parfumerie. Questions du public bienvenues.", t4_tag:"Conférence ouverte", t5_h:"Cocktail de clôture", t5_p:"La journée se clôture autour d'un cocktail dans le cadre prestigieux de la Maison, dernière occasion d'échanger avec les artistes et parfumeurs présents.", t5_tag:"Sur invitation", atelier_label:"L'expérience phare", atelier_h2:"Créez votre propre œuvre abstraite", atelier_p1:"Lors de l'atelier <em>Les Métamorphoses Sensorielles</em>, vous serez guidé par les équipes de Christelle Boulé pour reproduire le geste photographique à la source des œuvres exposées.", atelier_p2:"Quelques gouttes. Du papier. De la chimie. Une création qui n'appartiendra qu'à vous.", infos_h2:"Informations pratiques", ic1_l:"Lieu", ic2_l:"Date", ic2_v:"Printemps 2027", ic2_s:"Journée unique — de 10h00 à 18h00", ic3_l:"Accès", ic3_s:"Ligne 1 · Accessible PMR<br>Accueil multilingue", ic4_l:"Admission", ic4_v:"Entrée libre", ic4_s:"Atelier sur inscription<br>Places limitées", ic4_b:"Gratuit", legal_c:"© 2027 Maison Francis Kurkdjian — Photographies : Christelle Boulé — Tous droits réservés. Images reproduites dans un cadre académique non commercial.", l_ml:"Mentions légales", l_pp:"Confidentialité", l_ck:"Cookies", l_ac:"Accessibilité RGAA", f_sub:"Projet documentaire étudiant — SAE Institut Paris. Contenu non commercial, à usage pédagogique uniquement.", f_nav:"Navigation", f_leg:"Juridique", f_copy:"© 2026 — Projet académique SAE · Usage éducatif uniquement", f_rights:"Images utilisées avec droits documentaires" },
+en:{ nav_home:"Home", nav_expo:"2026 Exhibition", nav_team:"Our Team", hero_tag:"Maison Francis Kurkdjian · Paris · 2027", hero_sub:"An immersive, sensory day at the heart of haute perfumery. When chemistry becomes art.", hero_cta:"Discover the programme →", concept_label:"The 2027 Edition", concept_h2:"Sensory <em>Metamorphoses</em>", concept_p1:"For this new edition of <strong>Expanded Drops</strong>, Maison Francis Kurkdjian takes a new step: transforming the visit into a fully participatory experience.", concept_p2:"Visitors are no longer spectators. They become creators, placing their own drops of perfume on silver paper to witness, live, the birth of a unique work.", concept_p3:"In dialogue with <strong>Christelle Boulé</strong>'s work, the 2027 edition weaves practical workshops, artisan encounters and exclusive fragrance diffusions created for the occasion.", prog_h2:"Day<br><em>Programme</em>", prog_date_l:"Date", prog_date_sub:"Paris, 1st arrondissement", t1_h:"Olfactory Welcome", t1_p:"First visitors are welcomed around an olfactory breakfast, an invitation to absorb the singular atmosphere of the Maison before entering the gallery.", t1_tag:"Doors open", t2_h:"Exclusive Guided Tour", t2_p:"Guided tour of the new photographic gallery. Christelle Boulé's works resonate with exclusive fragrance diffusions created specially for the exhibition.", t2_tag:"Photography Gallery", t3_h:"Workshop — Sensory Metamorphoses", t3_p:"Interactive practical workshop: each participant places drops of perfume on silver paper and watches the chemical reactions live. Everyone leaves with their own unique abstract creation.", t3_tag:"Participatory workshop · 2h", t4_h:"Round Table — Art & Perfumery", t4_p:"A meeting between master perfumers and visual artists around the boundary between contemporary art and haute perfumery. Audience questions welcome.", t4_tag:"Open talk", t5_h:"Closing Cocktail", t5_p:"The day closes with a cocktail in the prestigious Maison, a final opportunity to exchange with the artists and perfumers present.", t5_tag:"By invitation", atelier_label:"The highlight experience", atelier_h2:"Create your own abstract artwork", atelier_p1:"During the <em>Sensory Metamorphoses</em> workshop, you will be guided by Christelle Boulé's team to reproduce the photographic gesture at the heart of the exhibited works.", atelier_p2:"A few drops. Paper. Chemistry. A creation that will belong only to you.", infos_h2:"Practical Information", ic1_l:"Location", ic2_l:"Date", ic2_v:"Spring 2027", ic2_s:"Single day — 10:00 AM to 6:00 PM", ic3_l:"Access", ic3_s:"Line 1 · Wheelchair accessible<br>Multilingual welcome", ic4_l:"Admission", ic4_v:"Free entry", ic4_s:"Workshop by registration<br>Limited seats", ic4_b:"Free", legal_c:"© 2027 Maison Francis Kurkdjian — Photography: Christelle Boulé — All rights reserved. Images reproduced for non-commercial academic purposes.", l_ml:"Legal Notice", l_pp:"Privacy Policy", l_ck:"Cookies", l_ac:"Accessibility", f_sub:"Student documentary project — SAE Institut Paris. Non-commercial content, educational use only.", f_nav:"Navigation", f_leg:"Legal", f_copy:"© 2026 — Academic SAE Project · Educational use only", f_rights:"Images used under documentary rights" },
+es:{ nav_home:"Inicio", nav_expo:"Exposición 2026", nav_team:"Nuestro Equipo", hero_tag:"Maison Francis Kurkdjian · París · 2027", hero_sub:"Una jornada inmersiva y sensorial en el corazón de la alta perfumería. Cuando la química se convierte en arte.", hero_cta:"Descubrir el programa →", concept_label:"La edición 2027", concept_h2:"Las <em>Metamorfosis</em><br>Sensoriales", concept_p1:"Para esta nueva edición de <strong>Expanded Drops</strong>, la Maison Francis Kurkdjian da un nuevo paso: transformar la visita en una experiencia participativa total.", concept_p2:"Los visitantes ya no son espectadores. Se convierten en creadores, depositando sus propias gotas de perfume sobre papel argéntico para presenciar en directo el nacimiento de una obra única.", concept_p3:"En resonancia con el trabajo de <strong>Christelle Boulé</strong>, la edición 2027 combina talleres prácticos, encuentros con artesanos y difusiones de fragancias inéditas creadas para la ocasión.", prog_h2:"Programa<br>de la <em>jornada</em>", prog_date_l:"Fecha", prog_date_sub:"París, 1er arrondissement", t1_h:"Bienvenida olfativa", t1_p:"Los primeros visitantes son recibidos en torno a un desayuno olfativo, una invitación a impregnarse de la atmósfera singular de la Maison antes de entrar en la galería.", t1_tag:"Apertura al público", t2_h:"Visita guiada exclusiva", t2_p:"Recorrido guiado por la nueva galería fotográfica. Las obras de Christelle Boulé resuenan con difusiones de fragancias inéditas, creadas especialmente para la exposición.", t2_tag:"Galería fotográfica", t3_h:"Taller — Las Metamorfosis Sensoriales", t3_p:"Taller práctico interactivo: cada participante deposita gotas de perfume sobre papel argéntico y observa en directo las reacciones químicas. Cada uno se lleva su propia obra abstracta única.", t3_tag:"Taller participativo · 2h", t4_h:"Mesa redonda — Arte & Perfumería", t4_p:"Encuentro entre artesanos perfumistas y artistas visuales en torno a la frontera entre el arte contemporáneo y la alta perfumería. Preguntas del público bienvenidas.", t4_tag:"Conferencia abierta", t5_h:"Cóctel de clausura", t5_p:"La jornada cierra con un cóctel en el prestigioso marco de la Maison, última oportunidad de intercambiar con los artistas y perfumistas presentes.", t5_tag:"Por invitación", atelier_label:"La experiencia principal", atelier_h2:"Crea tu propia obra abstracta", atelier_p1:"Durante el taller <em>Las Metamorfosis Sensoriales</em>, serás guiado por el equipo de Christelle Boulé para reproducir el gesto fotográfico en el origen de las obras expuestas.", atelier_p2:"Unas gotas. Papel. Química. Una creación que solo te pertenecerá a ti.", infos_h2:"Información práctica", ic1_l:"Lugar", ic2_l:"Fecha", ic2_v:"Primavera 2027", ic2_s:"Jornada única — de 10:00 a 18:00", ic3_l:"Acceso", ic3_s:"Línea 1 · Accesible PMR<br>Atención multilingüe", ic4_l:"Admisión", ic4_v:"Entrada libre", ic4_s:"Taller con inscripción previa<br>Plazas limitadas", ic4_b:"Gratis", legal_c:"© 2027 Maison Francis Kurkdjian — Fotografías: Christelle Boulé — Todos los derechos reservados. Imágenes reproducidas con fines académicos no comerciales.", l_ml:"Aviso legal", l_pp:"Privacidad", l_ck:"Cookies", l_ac:"Accesibilidad", f_sub:"Proyecto documental estudiantil — SAE Institut Paris. Contenido no comercial, solo uso educativo.", f_nav:"Navegación", f_leg:"Legal", f_copy:"© 2026 — Proyecto académico SAE · Solo uso educativo", f_rights:"Imágenes usadas con derechos documentales" }
+};
+
+let lang='fr';
+function setLang(l){
+    lang=l;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const k=el.getAttribute('data-i18n');
+        if(T[l][k]!==undefined) el.innerHTML=T[l][k];
+    });
+    document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent===l.toUpperCase()));
+    document.documentElement.lang=l;
+}
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+setTimeout(()=>document.getElementById('heroBg').classList.add('loaded'),100);
+const obs=new IntersectionObserver(entries=>entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*120);}),{threshold:.15});
+document.querySelectorAll('.timeline-item').forEach(i=>obs.observe(i));
+</script>
+</body>
+</html>
